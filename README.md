@@ -12,6 +12,8 @@ symbol, and reports a payload only when zxing's Reed-Solomon checksum passes.
 The result is an offline recovery pipeline that is useful exactly where stock
 decoders fail: a few pixels per module, defocus, and JPEG compression.
 
+**Result at a glance:** in a 120-case synthetic degradation sweep it recovers **95** cases where stock zxing-cpp manages **31** and a Lanczos-upscale retry manages **74**, at a median latency of **0.01 s** (p95 7.69 s). Every reported payload passed the Reed-Solomon checksum.
+
 ![recovery examples](docs/assets/montage.png)
 
 ## Why
@@ -155,6 +157,8 @@ retry.
 
 The upscale baseline is competitive at moderate blur; grid reconstruction is
 what survives at 0.55 module blur, where upscaling has nothing left to sharpen.
+
+**Latency:** median 0.01 s, p95 7.69 s. Easy inputs exit through the stock fast path immediately; failures spend the search budget until the deadline. The harness isolates each case in a child process, so a pathological native decoder call cannot stall a run.
 
 A scene-level test (perspective, illumination gradient, downscaling, blur, JPEG)
 recovered 10/10 images versus 2/10 for the stock decoder.
