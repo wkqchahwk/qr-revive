@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local benchmark / demo outputs
+benchmarks/out/
+
+# Private material and secrets (never commit)
+private/
+local/
+secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+*.db
+*.sqlite
+*.sqlite3
+allowlist.txt
+
+# Editors, OS and logs
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

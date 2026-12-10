@@ -1,0 +1,21 @@
+include LICENSE
+include README.md
+include CHANGELOG.md
+include SECURITY.md
+include CONTRIBUTING.md
+include .env.example
+include src/qr_revive/py.typed
+recursive-include docs *.md
+recursive-include docs/assets *.png
+recursive-include docs/diagrams *.html
+recursive-include docs/benchmarks *.csv *.md
+recursive-include contrib/windows *.bat *.example
+recursive-include examples *.py
+
+# Never ship local-only material, even if it exists in the working tree.
+prune private
+prune local
+prune secrets
+global-exclude .env
+global-exclude *.pem *.key *.p12 *.pfx *.kdbx
+global-exclude *.log

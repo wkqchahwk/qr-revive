@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a reproducible problem with qr_revive.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach personal photos, recovered links, or debug output
+        that contains them. Redact the payload and crop the image if needed.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `python -c "import qr_revive; print(qr_revive.__version__)"`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or API call
+      placeholder: qr-revive photo.png --max-seconds 20
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the error message and whether the fast path or the reconstruction path was used.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed personal data from images and logs.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true
