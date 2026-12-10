@@ -34,6 +34,11 @@ dependencies = [
   "qrcode>=7.4,<9",
 ]
 
+[project.urls]
+Homepage = "https://github.com/wkqchahwk/qr-revive"
+Repository = "https://github.com/wkqchahwk/qr-revive"
+Issues = "https://github.com/wkqchahwk/qr-revive/issues"
+
 [project.optional-dependencies]
 dev = [
   "pytest>=8",

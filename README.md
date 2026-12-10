@@ -4,6 +4,7 @@ Recover QR payloads from blurry, low-resolution photographs.
 
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/wkqchahwk/qr-revive/actions/workflows/ci.yml/badge.svg)](https://github.com/wkqchahwk/qr-revive/actions/workflows/ci.yml)
 
 `qr_revive` does not try to make a photograph look sharper. It reconstructs the
 QR **module grid**, inverts the optical blur in module space, rebuilds a legal
@@ -45,7 +46,7 @@ decide.
 From source (the package is not yet published on PyPI):
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/wkqchahwk/qr-revive.git
 cd qr-revive
 python -m venv .venv
 # Windows: .venv\Scripts\activate
